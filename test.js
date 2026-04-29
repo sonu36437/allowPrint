@@ -20,8 +20,8 @@ async function getDeviceDetails(device) {
   device.open();
   const deviceName = await getProductName(device);
   const details = {
-    vendorId: device.deviceDescriptor.idVendor.toString(16).padStart(4, '0'),
-    productId: device.deviceDescriptor.idProduct.toString(16).padStart(4, '0'),
+    vendorId: device.deviceDescriptor.idVendor,
+    productId: device.deviceDescriptor.idProduct,
     deviceName,
     interfaceClasses: device.interfaces.map((iface) => iface.descriptor.bInterfaceClass),
   };
